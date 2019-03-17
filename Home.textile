@@ -54,7 +54,7 @@ void imageadd(IplImage *image2, IplImage *img, int x, int y, int alphaSW, int al
         for(int j=0; j<image2->width; j++)//800
         {                    
 			s=cvGet2D(image2,i,j);
-			if(s.val[3] > alpha && alphaSW == 1) cvSet2D(img, i+y ,j+x, s);
+			if(s.val[3 ] > alpha && alphaSW == 1) cvSet2D(img, i+y ,j+x, s);
 			else if(alphaSW == 0) cvSet2D(img, i+y ,j+x, s);
 		}
 	}
