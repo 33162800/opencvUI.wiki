@@ -1,0 +1,62 @@
+Welcome to the opencvUI wiki!
+
+***
+將UI按鍵鑲嵌到UI介面並回傳觸發狀態之副程式
+<pre><code>
+#include <cv.h>
+#include <highgui.h>
+#include <stdio.h>
+
+int UI_Xmin, UI_Xmax, UI_Ymin, UI_Ymax,status,status2,ans = 0;
+void UIbutton(int ,int ,int ,int ,void* );
+void imageadd(IplImage *, IplImage *, int , int , int , int );
+
+int ImageUI(const char UImode1[], const char UImode2[], IplImage *UI, IplImage *image, int initialUI_x, int initialUI_y,  int alphaSW, int alpha,const char windows[])
+{
+//UI來源,介面來源,UI,介面,UI起始X位置,UI起始Y位置,透明度篩選開關,透明度篩選範圍值0~255,顯示視窗名稱 
+	UI = cvLoadImage(UImode1,CV_LOAD_IMAGE_UNCHANGED);
+	UI_Xmin = initialUI_x;		UI_Ymin = initialUI_y;
+	UI_Xmax = (UI->width)+initialUI_x;		UI_Ymax = (UI->height)+initialUI_y;
+	imageadd(UI,image,initialUI_x,initialUI_y,alphaSW,alpha);
+	cvShowImage(windows,image);
+	cvSetMouseCallback(windows,UIbutton);
+	if(status2 == 0) 
+	{
+		UI = cvLoadImage(UImode1,CV_LOAD_IMAGE_UNCHANGED);
+		status = false;
+	}
+	if(status2 == 1) 
+	{
+		UI = cvLoadImage(UImode2,CV_LOAD_IMAGE_UNCHANGED);
+		status = true;
+	}
+	imageadd(UI,image,initialUI_x,initialUI_y,alphaSW,alpha);
+	cvShowImage(windows,image);
+	cvWaitKey(20);
+	return status;
+}
+
+void UIbutton(int Event,int x,int y,int flags,void* param)
+{
+	if(Event == CV_EVENT_LBUTTONDOWN)
+		if(x > UI_Xmin && y > UI_Ymin && x < UI_Xmax && y < UI_Ymax)
+			status2 = 1;
+	if(Event == CV_EVENT_LBUTTONUP)
+		status2 = 0;
+}
+
+void imageadd(IplImage *image2, IplImage *img, int x, int y, int alphaSW, int alpha)
+{
+//UI,介面,UI鑲嵌起始位置X,UI鑲嵌起始位置Y,透明度篩選開關,透明度篩選值0~255 
+	CvScalar s;
+	for(int i=0; i<image2->height; i++)//450
+    {
+        for(int j=0; j<image2->width; j++)//800
+        {                    
+			s=cvGet2D(image2,i,j);
+			if(s.val[3] > alpha && alphaSW == 1) cvSet2D(img, i+y ,j+x, s);
+			else if(alphaSW == 0) cvSet2D(img, i+y ,j+x, s);
+		}
+	}
+}
+</code></pre>
