@@ -16,7 +16,7 @@ int ImageUI(const char UImode1[], const char UImode2[], IplImage *UI, IplImage *
 //UI來源,介面來源,UI,介面,UI起始X位置,UI起始Y位置,透明度篩選開關,透明度篩選範圍值0~255,顯示視窗名稱 
 	UI = cvLoadImage(UImode1,CV_LOAD_IMAGE_UNCHANGED);
 	UI_Xmin = initialUI_x;		UI_Ymin = initialUI_y;
-	UI_Xmax = (UI->width)+initialUI_x;		UI_Ymax = (UI->height)+initialUI_y;
+	UI_Xmax = (UI->width) + initialUI_x;		UI_Ymax = (UI->height) + initialUI_y;
 	imageadd(UI,image,initialUI_x,initialUI_y,alphaSW,alpha);
 	cvShowImage(windows,image);
 	cvSetMouseCallback(windows,UIbutton);
